@@ -26,24 +26,20 @@ grails:
     defaultPackage: org.example
   profile: rest-api
 dataSource:
-  driverClassName: org.h2.Driver
-  username: sa
-  password: ''
+  driverClassName: org.postgresql.Driver
+  url: ${BANCO_URL:jdbc:postgresql://localhost:5433/todolist}
+  username: ${BANCO_USUARIO:todolist}
+  password: ${BANCO_SENHA:todolist}
+  dbCreate: update
   pooled: true
-  jmxExport: true
 environments:
-  development:
-    dataSource:
-      dbCreate: create-drop
-      url: jdbc:h2:mem:devDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
   test:
     dataSource:
-      dbCreate: update
+      driverClassName: org.h2.Driver
       url: jdbc:h2:mem:testDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
-  production:
-    dataSource:
-      dbCreate: none
-      url: jdbc:h2:./prodDb;LOCK_TIMEOUT=10000;DB_CLOSE_ON_EXIT=FALSE
+      username: sa
+      password: ''
+      dbCreate: create-drop
 hibernate:
   cache:
     queries: false
