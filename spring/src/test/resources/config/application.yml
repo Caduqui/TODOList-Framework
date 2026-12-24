@@ -1,0 +1,9 @@
+# Na pasta config/ para se somar ao application.yml principal: na raiz, ele o esconderia.
+spring:
+  datasource:
+    url: jdbc:h2:mem:todolist
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: create-drop

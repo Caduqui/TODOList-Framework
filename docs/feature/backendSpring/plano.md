@@ -28,7 +28,7 @@ Situação: **aprovado**, em implementação no modo direto.
 
 ```
 spring/
-├── build.gradle, settings.gradle, gradlew, gradlew.bat, gradle/, .gitignore
+├── build.gradle, settings.gradle, gradlew, gradlew.bat, gradle/
 ├── docker-compose.yml
 ├── README.md
 └── src/
@@ -97,4 +97,4 @@ spring/
 
 ## Registro de desvios
 
-Nenhum até agora.
+- T1: sem `.gitignore` próprio em `spring/`, porque o da raiz já cobre `build/` e `.gradle`.
