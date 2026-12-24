@@ -1,3 +1,5 @@
-// Place your Spring DSL code here
+import java.time.Clock
+
 beans = {
+    relogio(Clock) { bean -> bean.factoryMethod = 'systemDefaultZone' }
 }
