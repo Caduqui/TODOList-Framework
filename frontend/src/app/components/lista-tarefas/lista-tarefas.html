@@ -1,0 +1,33 @@
+<ul [attr.aria-busy]="atualizando()">
+  @for (tarefa of tarefas(); track tarefa.id) {
+    <li [class.concluida]="tarefa.status === 'DONE'">
+      <div class="conteudo">
+        <h2>{{ tarefa.name }}</h2>
+        <p class="descricao">{{ tarefa.description }}</p>
+        <p class="prazo">
+          <time [attr.datetime]="tarefa.date">{{
+            tarefa.date | date: 'EEEE, dd/MM/yyyy, HH:mm'
+          }}</time>
+          @if (vencida(tarefa)) {
+            <strong>Vencida</strong>
+          }
+        </p>
+        <p class="detalhes">
+          <span>Prioridade {{ tarefa.priority }}</span>
+          <span>{{ tarefa.category }}</span>
+          <span>{{ tarefa.status }}</span>
+        </p>
+      </div>
+      <div class="acoes">
+        <a
+          class="botao"
+          [routerLink]="['/tarefas', tarefa.id, 'editar']"
+          [attr.aria-label]="'Editar ' + tarefa.name"
+          >Editar</a
+        >
+      </div>
+    </li>
+  } @empty {
+    <li class="vazia"><ng-container *ngTemplateOutlet="vazia()" /></li>
+  }
+</ul>

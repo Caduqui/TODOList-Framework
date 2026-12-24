@@ -1,0 +1,70 @@
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul[aria-busy='true'] {
+  opacity: 0.6;
+}
+
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+li.vazia {
+  display: block;
+}
+
+.conteudo {
+  flex: 1 1 18rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+.concluida h2 {
+  color: var(--cor-texto-suave);
+  text-decoration: line-through;
+}
+
+.descricao {
+  white-space: pre-line;
+}
+
+.prazo {
+  margin-top: 0.5rem;
+}
+
+.prazo strong {
+  margin-left: 0.5rem;
+  color: var(--cor-erro);
+}
+
+.detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.9375rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

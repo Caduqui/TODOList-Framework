@@ -1,0 +1,17 @@
+<h1 tabindex="-1">Tarefas da semana</h1>
+
+@if (tarefas(); as tarefas) {
+  <app-lista-tarefas [tarefas]="tarefas" [atualizando]="listagem.carregando()">
+    <ng-template #vazia>
+      <p>Nenhuma tarefa para esta semana.</p>
+      <a class="botao principal" routerLink="/tarefas/nova">Criar tarefa</a>
+    </ng-template>
+  </app-lista-tarefas>
+} @else {
+  <app-estado-carga
+    oQue="tarefas"
+    [carregando]="listagem.carregando()"
+    [erro]="listagem.erro()?.mensagem"
+    (tentarDeNovo)="listagem.recarregar()"
+  />
+}
