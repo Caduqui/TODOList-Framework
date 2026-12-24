@@ -1,0 +1,22 @@
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 32rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.erro {
+  margin: 0.25rem 0 0;
+  color: var(--cor-erro);
+  font-size: 0.9375rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

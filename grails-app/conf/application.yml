@@ -4,6 +4,11 @@ info:
     version: '@info.app.version@'
     grailsVersion: '@info.app.grailsVersion@'
 grails:
+  cors:
+    enabled: true
+    # Valor simples, e não lista: dentro de uma lista a variável não é resolvida.
+    allowedOrigins: ${FRONTEND_URL:http://localhost:4200}
+    allowedMethods: [GET, POST, PUT, PATCH, DELETE]
   mime:
     types:
       json:

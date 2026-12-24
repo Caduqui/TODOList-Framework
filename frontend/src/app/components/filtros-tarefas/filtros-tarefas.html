@@ -1,0 +1,50 @@
+<div role="group" aria-label="Filtros e ordenação">
+  <div>
+    <label for="filtro-categoria">Categoria</label>
+    <select id="filtro-categoria" (change)="escolher('categoria', $event)">
+      <option value="" [selected]="!consulta().categoria">Todas</option>
+      @for (categoria of categorias(); track categoria.id) {
+        <option [value]="categoria.nome" [selected]="mesmaCategoria(categoria.nome)">
+          {{ categoria.nome }}
+        </option>
+      }
+    </select>
+  </div>
+  <div>
+    <label for="filtro-prioridade">Prioridade</label>
+    <select id="filtro-prioridade" (change)="escolher('prioridade', $event)">
+      <option value="" [selected]="!consulta().prioridade">Todas</option>
+      @for (prioridade of prioridades; track prioridade) {
+        <option [value]="prioridade" [selected]="consulta().prioridade === '' + prioridade">
+          {{ prioridade }}
+        </option>
+      }
+    </select>
+  </div>
+  <div>
+    <label for="filtro-status">Status</label>
+    <select id="filtro-status" (change)="escolher('status', $event)">
+      <option value="" [selected]="!consulta().status">Todos</option>
+      @for (item of status; track item) {
+        <option [value]="item" [selected]="consulta().status === item">{{ item }}</option>
+      }
+    </select>
+  </div>
+  <div>
+    <label for="ordenacao">Ordenar por</label>
+    <select id="ordenacao" (change)="escolherOrdenacao($event)">
+      @for (ordenacao of ordenacoes; track ordenacao.valor) {
+        <option [value]="ordenacao.valor" [selected]="ordenarPor() === ordenacao.valor">
+          {{ ordenacao.texto }}
+        </option>
+      }
+    </select>
+  </div>
+  <div>
+    <label for="direcao">Direção</label>
+    <select id="direcao" (change)="escolher('direcao', $event)">
+      <option value="asc" [selected]="direcao() === 'asc'">Crescente</option>
+      <option value="desc" [selected]="direcao() === 'desc'">Decrescente</option>
+    </select>
+  </div>
+</div>

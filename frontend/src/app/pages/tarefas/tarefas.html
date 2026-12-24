@@ -1,0 +1,37 @@
+<h1 tabindex="-1">Tarefas</h1>
+
+<app-filtros-tarefas
+  [consulta]="consulta()"
+  [categorias]="categorias()"
+  (mudar)="mudarConsulta($event)"
+/>
+
+@if (listagem.tarefas(); as tarefas) {
+  <app-lista-tarefas
+    [tarefas]="tarefas"
+    [atualizando]="listagem.carregando()"
+    [ocupada]="listagem.ocupada()"
+    (concluir)="listagem.concluir($event)"
+    (excluir)="listagem.excluir($event)"
+  >
+    <ng-template #vazia>
+      <p>Nenhuma tarefa encontrada.</p>
+      @if (filtrada()) {
+        <button type="button" class="botao" (click)="limpar()">Limpar filtros</button>
+      } @else {
+        <a class="botao principal" routerLink="/tarefas/nova">Criar tarefa</a>
+      }
+    </ng-template>
+  </app-lista-tarefas>
+} @else {
+  <app-estado-carga
+    oQue="tarefas"
+    [carregando]="listagem.carregando()"
+    [erro]="listagem.erro()?.mensagem"
+    (tentarDeNovo)="listagem.recarregar()"
+  >
+    @if (listagem.erro()?.status === 400) {
+      <button type="button" class="botao" (click)="limpar()">Limpar filtros</button>
+    }
+  </app-estado-carga>
+}

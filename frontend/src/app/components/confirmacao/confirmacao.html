@@ -1,0 +1,12 @@
+<dialog
+  #dialogo
+  aria-labelledby="titulo-confirmacao"
+  (cancel)="$event.preventDefault(); responder(false)"
+>
+  <h2 id="titulo-confirmacao">{{ titulo() }}</h2>
+  <ng-content />
+  <div class="acoes">
+    <button type="button" class="botao" (click)="responder(false)">Cancelar</button>
+    <button type="button" class="botao perigo" (click)="responder(true)">{{ acao() }}</button>
+  </div>
+</dialog>

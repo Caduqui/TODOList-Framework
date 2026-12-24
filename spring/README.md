@@ -1,6 +1,6 @@
 # TODO-List: back-end em Spring
 
-API REST para gerenciar tarefas, feita com o Spring Framework. É a mesma API da [versão em Grails](../README.md), na raiz deste repositório, em um projeto independente.
+API REST para gerenciar tarefas, feita com o Spring Framework. É a mesma API da [versão em Grails](../README.md), na raiz deste repositório, em um projeto independente. O [front-end em Angular](../frontend/README.md) usa esta API por padrão.
 
 **Autor:** Guilherme Lima Conte
 
@@ -59,6 +59,7 @@ Para parar o banco, use `docker compose down`. Os dados são mantidos; `docker c
 | `BANCO_URL` | `jdbc:postgresql://localhost:5434/todolist` |
 | `BANCO_USUARIO` | `todolist` |
 | `BANCO_SENHA` | `todolist` |
+| `FRONTEND_URL` | `http://localhost:4200` (origem aceita pelo CORS) |
 
 Os padrões servem só para o ambiente local. As portas são diferentes das da versão Grails (8080 e 5433), então as duas podem rodar juntas, com dados separados.
 

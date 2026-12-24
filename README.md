@@ -5,6 +5,8 @@ API REST para gerenciar tarefas, feita com o Grails Framework. É a versão com 
 **Autor:** Guilherme Lima Conte
 
 > A mesma API também existe em **Spring**, em um projeto independente na pasta [`spring/`](spring/README.md). Este arquivo descreve a versão em Grails.
+>
+> A interface web, em **Angular**, fica na pasta [`frontend/`](frontend/README.md) e funciona com qualquer uma das duas APIs.
 
 ## O que a API faz
 
@@ -13,7 +15,7 @@ API REST para gerenciar tarefas, feita com o Grails Framework. É a versão com 
 - Cadastra categorias automaticamente, sem repetir por diferença de maiúsculas.
 - Grava tudo em PostgreSQL.
 
-O front-end não faz parte deste repositório.
+O front-end tem o próprio guia, com tecnologias, padrões e execução: [`frontend/README.md`](frontend/README.md).
 
 ## Tecnologias
 
@@ -58,6 +60,7 @@ Para parar o banco, use `docker compose down`. Os dados são mantidos; `docker c
 | `BANCO_URL` | `jdbc:postgresql://localhost:5433/todolist` |
 | `BANCO_USUARIO` | `todolist` |
 | `BANCO_SENHA` | `todolist` |
+| `FRONTEND_URL` | `http://localhost:4200` (origem aceita pelo CORS) |
 
 Os padrões servem só para o ambiente local. O banco usa a porta 5433 para não disputar a 5432 com um PostgreSQL já instalado.
 

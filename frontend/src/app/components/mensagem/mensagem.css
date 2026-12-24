@@ -1,0 +1,35 @@
+:host {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.caixa {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: var(--cor-destaque-suave);
+  border: 1px solid var(--cor-destaque);
+  border-radius: var(--raio);
+  pointer-events: auto;
+}
+
+.caixa.erro {
+  background: var(--cor-erro-suave);
+  border-color: var(--cor-erro);
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  flex-shrink: 0;
+}
