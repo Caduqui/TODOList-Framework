@@ -1,0 +1,22 @@
+# O nome da pasta, "spring", seria genérico demais para os contêineres e o volume.
+name: todolist-spring
+
+services:
+  banco:
+    image: postgres:17.6
+    environment:
+      POSTGRES_DB: todolist
+      POSTGRES_USER: ${BANCO_USUARIO:-todolist}
+      POSTGRES_PASSWORD: ${BANCO_SENHA:-todolist}
+    # 5434 para rodar junto com o banco da versão Grails, que usa a 5433.
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  dados:

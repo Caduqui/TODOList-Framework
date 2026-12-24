@@ -1,8 +1,14 @@
 spring:
   application:
     name: todolist-spring
+  datasource:
+    url: ${BANCO_URL:jdbc:postgresql://localhost:5434/todolist}
+    username: ${BANCO_USUARIO:todolist}
+    password: ${BANCO_SENHA:todolist}
   jpa:
     open-in-view: false
+    hibernate:
+      ddl-auto: update
 server:
   port: ${SERVER_PORT:8081}
 springdoc:
