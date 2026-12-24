@@ -189,4 +189,18 @@ class EscritaApiSpec extends ApiSpec {
         tarefa.category == 'Estudos'
         ler(chamar('GET', '/categorias'))*.nome == ['Estudos']
     }
+
+    def "aceita a barra no fim da rota"() {
+        when: "a tarefa é criada em /tarefas/"
+        def resposta = chamar('POST', '/tarefas/', corpo())
+        def id = ler(resposta).id
+
+        then: "ela é criada, e o Location não repete a barra"
+        resposta.statusCode() == 201
+        resposta.headers().firstValue('Location').get() == "http://localhost:$porta/tarefas/$id"
+
+        and: "a listagem e a busca também respondem"
+        ler(chamar('GET', '/tarefas/'))*.id == [id]
+        chamar('GET', "/tarefas/$id/").statusCode() == 200
+    }
 }
