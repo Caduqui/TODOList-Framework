@@ -32,6 +32,7 @@ class Tarefa {
     }
 
     static mapping = {
+        id generator: 'identity'
         name sqlType: 'varchar'
         description sqlType: 'varchar'
         date column: 'data_termino'

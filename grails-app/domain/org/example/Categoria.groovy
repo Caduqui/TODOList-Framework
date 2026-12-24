@@ -23,6 +23,7 @@ class Categoria {
     }
 
     static mapping = {
+        id generator: 'identity'
         version false
         nome sqlType: 'varchar'
         chave sqlType: 'varchar'
