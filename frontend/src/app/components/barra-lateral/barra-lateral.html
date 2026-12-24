@@ -1,0 +1,16 @@
+<p class="marca">TODO-List</p>
+<nav aria-label="Principal">
+  <ul>
+    @for (link of links; track link.rota) {
+      <li>
+        <a
+          [routerLink]="link.rota"
+          routerLinkActive="atual"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="comparacao"
+          >{{ link.texto }}</a
+        >
+      </li>
+    }
+  </ul>
+</nav>
