@@ -2,7 +2,7 @@
 
 Branch: `feature/frontendAngular` · Escopo: a pasta nova `frontend/` e a configuração de CORS das versões Grails (raiz) e Spring (`spring/`).
 
-Situação: **aprovada**. Plano em `docs/feature/frontendAngular/plano.md`.
+Situação: **implementada**. Plano em `docs/feature/frontendAngular/plano.md`.
 
 ## 1. Contexto e objetivo
 

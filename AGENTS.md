@@ -4,16 +4,17 @@ Guia para agentes de código que trabalham neste repositório. Leia antes de alt
 
 ## Visão geral
 
-API REST de um gerenciador de tarefas, em duas versões independentes com o mesmo contrato:
+Gerenciador de tarefas com uma API REST, em duas versões independentes com o mesmo contrato, e um front-end:
 
 - **Grails**, na raiz, com persistência em PostgreSQL pelo GORM.
 - **Spring**, em `spring/`, com JPA/Hibernate e Swagger. Veja a seção "Versão Spring".
+- **Front-end** em Angular, em `frontend/`, que funciona com qualquer uma das duas. Veja a seção "Front-end".
 
-As seções "Stack e estrutura", "Como executar e testar" e "Convenções" descrevem a versão Grails, salvo quando citam o Spring. O repositório tem só o back-end; o CLI em Java e o front-end em JavaScript que o antecederam estão no repositório `TODOList` e no histórico do git.
+As seções "Stack e estrutura", "Como executar e testar" e "Convenções" descrevem a versão Grails, salvo quando citam o Spring ou o front-end. O CLI em Java e o front-end em JavaScript que o antecederam estão no repositório `TODOList` e no histórico do git.
 
 Funcionalidades: CRUD de tarefas, alteração parcial (usada para concluir), filtros por categoria, prioridade e status, ordenação e listagem de categorias. Alarmes, Telegram, e-mail e usuários não existem aqui.
 
-O contrato completo está em `docs/feature/backendGrails/spec.md` e `docs/feature/backendSpring/spec.md`, e os exemplos de uso, no `README.md` de cada versão. As outras pastas de `docs/feature/` e o `RELATORIO.md` descrevem a versão anterior: não valem como regra para este código.
+O contrato completo está em `docs/feature/backendGrails/spec.md` e `docs/feature/backendSpring/spec.md`; o do front-end, em `docs/feature/frontendAngular/spec.md`; e os exemplos de uso, no `README.md` de cada versão. As outras pastas de `docs/feature/` e o `RELATORIO.md` descrevem a versão anterior: não valem como regra para este código.
 
 ### Regras de domínio
 
@@ -92,6 +93,29 @@ docker compose up -d --wait              # banco, na porta 5434
 - **Testes:** os que usam banco e aplicação estendem `IntegracaoSpec`, que para o relógio em `AGORA` e limpa o banco; os que chamam a API estendem `ApiSpec`.
 - **Diferenças em relação ao Grails:** 415 para corpo que não é `application/json` e 405 para verbo não aceito na rota.
 
+## Front-end
+
+Angular 22 (standalone, signals), TypeScript 6, Vitest e CSS puro. Rode tudo de dentro de `frontend/`.
+
+```bash
+cd frontend
+npm ci
+npm start                    # http://localhost:4200, com a API Spring na 8081
+npm test -- --watch=false
+npm run build
+npx prettier --check src
+```
+
+- **Endereço da API:** só em `src/environments/environment.ts`.
+- **Pastas** em `src/app`: `pages` (uma por rota), `components` (apresentação, sem conhecer a API), `services`, `models` e `utils`. Só `TarefaService` e `CategoriaService` usam o `HttpClient`.
+- **Lista de tarefas:** o estado, a recarga e as ações de concluir e excluir ficam em `ListagemTarefas`, que cada página fornece em `providers`.
+- **Filtros e ordenação:** a URL guarda as escolhas, e a API as aplica. Só o corte da semana é feito no front-end.
+- **Datas:** texto no formato da API, comparado como texto; não converta para UTC.
+- **Hora atual:** pelo token `AGORA`, nunca `new Date()` direto.
+- **Erros:** passam por `lerErro`. Validadores e erros 422 usam a chave `mensagem` do `FormControl`.
+- **Regras de domínio:** `utils/validadores.ts` e `models/tarefa.ts` repetem as da API; mude junto.
+- **Testes:** ao lado do arquivo (`*.spec.ts`). Os de tela usam `abrir()`, de `src/testes/apoio.ts`, com a API simulada e o relógio parado.
+
 ## Convenções
 
 - Código, mensagens e commits em português. Indentação de 4 espaços (2 em YAML).
@@ -105,6 +129,7 @@ docker compose up -d --wait              # banco, na porta 5434
 - Não use o binding do Grails (`new Tarefa(mapa)`, `bindData`, command objects) para dados da API: ele aplica `trim` e converte tipos em silêncio. O corpo passa por `ConversorTarefa`.
 - O perfil REST não tem taglibs: `message` e `createLink` não existem nos controllers. Use `messageSource` e `grailsLinkGenerator`.
 - O que depende da hora usa o bean `relogio` (`java.time.Clock`).
+- CORS: só a origem de `FRONTEND_URL` é aceita (padrão `http://localhost:4200`). No `application.yml`, `allowedOrigins` precisa ser um valor simples: em uma lista a variável não é resolvida.
 
 ### Testes
 
@@ -131,6 +156,6 @@ Não faça nada disto sem pedir antes:
 Sempre:
 
 - Mantenha a mudança mínima e restrita à feature.
-- Rode `./gradlew build` depois de alterar código, na raiz para o Grails ou em `spring/` para o Spring, e informe o resultado.
+- Rode `./gradlew build` depois de alterar código, na raiz para o Grails ou em `spring/` para o Spring; no front-end, os testes, o build e a formatação. Informe o resultado.
 - Se encontrar um problema fora do escopo, relate em vez de corrigir.
 - Em caso de dúvida sobre o escopo, pergunte.

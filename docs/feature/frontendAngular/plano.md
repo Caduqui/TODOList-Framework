@@ -2,7 +2,7 @@
 
 Implementa `docs/feature/frontendAngular/spec.md` na branch `feature/frontendAngular`. Os códigos `RN-xx` e `CA-xx` são da spec.
 
-Situação: **em andamento**, no modo direto.
+Situação: **concluído**, no modo direto. CA-01 a CA-11 têm teste automatizado; CA-10 com a API de verdade, CA-12, CA-13 e CA-14 foram verificados no Chrome, a partir de um clone limpo da branch.
 
 ## Como trabalhar
 
@@ -100,4 +100,9 @@ Cada teste fica ao lado do arquivo que testa (`*.spec.ts`), o padrão do Angular
 
 ## Registro de desvios
 
-Nenhum até aqui.
+- `ListagemTarefas`, um service por página, guarda o estado da lista e as ações de concluir e excluir, para a página inicial e a lista não repetirem o código.
+- Componente `estado-carga` a mais, para o carregamento e o "Tentar de novo".
+- "Tarefas carregadas" some em 3 segundos e não substitui o resultado de uma ação, que fica 6 segundos.
+- Lista vazia sem nenhum filtro convida a criar uma tarefa, em vez de oferecer "Limpar filtros".
+- Os testes simulam a abertura do `<dialog>`, que o jsdom não implementa. Foco e Esc foram verificados no Chrome.
+- Na verificação do CA-12, o Grails rodou na porta 8090, porque a 8080 estava ocupada na máquina.
