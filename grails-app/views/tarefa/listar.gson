@@ -1,0 +1,7 @@
+import org.example.Tarefa
+
+model {
+    Iterable<Tarefa> tarefas
+}
+
+json tmpl.tarefa(tarefas)

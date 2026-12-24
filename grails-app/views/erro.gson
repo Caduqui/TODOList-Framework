@@ -1,0 +1,9 @@
+model {
+    String mensagem
+    List<Map> erros
+}
+
+json {
+    mensagem mensagem
+    erros erros
+}
