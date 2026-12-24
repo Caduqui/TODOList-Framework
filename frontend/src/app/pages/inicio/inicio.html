@@ -1,7 +1,13 @@
 <h1 tabindex="-1">Tarefas da semana</h1>
 
 @if (tarefas(); as tarefas) {
-  <app-lista-tarefas [tarefas]="tarefas" [atualizando]="listagem.carregando()">
+  <app-lista-tarefas
+    [tarefas]="tarefas"
+    [atualizando]="listagem.carregando()"
+    [ocupada]="listagem.ocupada()"
+    (concluir)="listagem.concluir($event)"
+    (excluir)="listagem.excluir($event)"
+  >
     <ng-template #vazia>
       <p>Nenhuma tarefa para esta semana.</p>
       <a class="botao principal" routerLink="/tarefas/nova">Criar tarefa</a>

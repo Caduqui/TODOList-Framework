@@ -13,6 +13,14 @@ import { environment } from '../environments/environment';
 
 registerLocaleData(localePt);
 
+// O jsdom não implementa a abertura do <dialog>. Foco e Esc só existem no navegador.
+HTMLDialogElement.prototype.showModal ??= function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close ??= function () {
+  this.open = false;
+};
+
 /** Quarta-feira: a semana vai de 2030-05-13 a 2030-05-19. */
 export const QUARTA = new Date(2030, 4, 15, 10, 30, 45);
 
@@ -52,7 +60,8 @@ export async function abrir(url: string) {
     /** Espera a única requisição pendente com esse verbo e caminho. */
     requisicao: (metodo: string, caminho: string) =>
       api.expectOne((r) => r.method === metodo && r.url === environment.apiUrl + caminho),
-    semRequisicao: (metodo: string) => api.expectNone((r) => r.method === metodo),
+    semRequisicao: (metodo: string, caminho = '/tarefas') =>
+      api.expectNone((r) => r.method === metodo && r.url.startsWith(environment.apiUrl + caminho)),
     texto: () => tela.textContent!.replace(/\s+/g, ' '),
     nomes: () => [...tela.querySelectorAll('li h2')].map((nome) => nome.textContent!.trim()),
     botao: (texto: string) =>

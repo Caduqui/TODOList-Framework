@@ -19,15 +19,46 @@
         </p>
       </div>
       <div class="acoes">
+        @if (tarefa.status !== 'DONE') {
+          <button
+            type="button"
+            class="botao principal"
+            [disabled]="ocupada() !== null"
+            [attr.aria-label]="'Concluir ' + tarefa.name"
+            (click)="concluir.emit(tarefa)"
+          >
+            Concluir
+          </button>
+        }
         <a
           class="botao"
           [routerLink]="['/tarefas', tarefa.id, 'editar']"
           [attr.aria-label]="'Editar ' + tarefa.name"
           >Editar</a
         >
+        <button
+          type="button"
+          class="botao perigo"
+          [disabled]="ocupada() !== null"
+          [attr.aria-label]="'Excluir ' + tarefa.name"
+          (click)="aExcluir.set(tarefa)"
+        >
+          Excluir
+        </button>
       </div>
     </li>
   } @empty {
     <li class="vazia"><ng-container *ngTemplateOutlet="vazia()" /></li>
   }
 </ul>
+
+@if (aExcluir(); as tarefa) {
+  <app-confirmacao
+    titulo="Excluir tarefa?"
+    acao="Excluir tarefa"
+    (confirmar)="confirmarExclusao(tarefa)"
+    (cancelar)="aExcluir.set(null)"
+  >
+    <p>A tarefa “{{ tarefa.name }}” será excluída definitivamente.</p>
+  </app-confirmacao>
+}
