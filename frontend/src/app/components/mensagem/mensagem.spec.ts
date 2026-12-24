@@ -32,10 +32,21 @@ describe('Mensagem', () => {
   it('uma ação substitui a mensagem anterior e o prazo recomeça', () => {
     const { mensagens, texto } = criar();
     mensagens.informar('Tarefas carregadas');
-    vi.advanceTimersByTime(4000);
+    vi.advanceTimersByTime(2000);
     mensagens.erro('Falhou');
     vi.advanceTimersByTime(4000);
     expect(texto()).toBe('Falhou');
+  });
+
+  it('o aviso de carregamento some antes do resultado de uma ação', () => {
+    const { mensagens, texto } = criar();
+    mensagens.informar('Tarefas carregadas');
+    vi.advanceTimersByTime(3000);
+    expect(texto()).toBeUndefined();
+
+    mensagens.sucesso('Tarefa inserida');
+    vi.advanceTimersByTime(3000);
+    expect(texto()).toBe('Tarefa inserida');
   });
 
   it('some depois do prazo', () => {

@@ -5,7 +5,7 @@ export interface MensagemAtual {
   tipo: 'informacao' | 'sucesso' | 'erro';
 }
 
-const DURACAO_MS = 6000;
+const DURACAO_MS = { informacao: 3000, sucesso: 6000, erro: 6000 };
 
 /**
  * @author Guilherme Lima Conte
@@ -42,6 +42,6 @@ export class MensagemService {
   private mostrar(mensagem: MensagemAtual): void {
     clearTimeout(this.prazo);
     this._atual.set(mensagem);
-    this.prazo = setTimeout(() => this.limpar(), DURACAO_MS);
+    this.prazo = setTimeout(() => this.limpar(), DURACAO_MS[mensagem.tipo]);
   }
 }
