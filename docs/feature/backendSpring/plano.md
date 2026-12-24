@@ -2,7 +2,7 @@
 
 Implementa `docs/feature/backendSpring/spec.md` na branch `feature/backendSpring`. Os códigos `RN-xx` e `CA-xx` são da spec.
 
-Situação: **aprovado**, em implementação no modo direto.
+Situação: **concluído**, no modo direto. CA-01 a CA-09 e o contrato do CA-11 têm teste automatizado; a tela do CA-11, CA-10, CA-12 e CA-13 foram verificados manualmente.
 
 ## Como trabalhar
 
@@ -98,3 +98,6 @@ spring/
 ## Registro de desvios
 
 - T1: sem `.gitignore` próprio em `spring/`, porque o da raiz já cobre `build/` e `.gradle`.
+- T6: a documentação do Swagger ficou na interface `TarefaApi`, fora do controller. São três DTOs de requisição, porque os campos obrigatórios mudam entre `POST`, `PUT` e `PATCH`.
+- T6: a tela do Swagger foi conferida no navegador durante a T7, quando a API já subia com o PostgreSQL.
+- T7: a comparação com o Grails no ar mostrou que ele aceita `/tarefas/`, com barra final, e o Spring não. Corrigido em `RotasConfig`, com teste, em um commit próprio (`fix:`).

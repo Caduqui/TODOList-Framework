@@ -4,6 +4,8 @@ API REST para gerenciar tarefas, feita com o Grails Framework. É a versão com 
 
 **Autor:** Guilherme Lima Conte
 
+> A mesma API também existe em **Spring**, em um projeto independente na pasta [`spring/`](spring/README.md). Este arquivo descreve a versão em Grails.
+
 ## O que a API faz
 
 - Cria, lista, busca, edita, conclui e exclui tarefas.

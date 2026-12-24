@@ -2,7 +2,7 @@
 
 Branch: `feature/backendSpring` · Escopo: a pasta nova `spring/`, um projeto independente ao lado da versão Grails, que continua na raiz.
 
-Situação: **aprovada**, em implementação.
+Situação: **implementada**. Plano em `docs/feature/backendSpring/plano.md`.
 
 ## 1. Contexto e objetivo
 
