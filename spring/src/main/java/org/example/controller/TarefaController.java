@@ -30,23 +30,26 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/tarefas")
-public class TarefaController {
+public class TarefaController implements TarefaApi {
     private final TarefaService tarefaService;
 
     public TarefaController(TarefaService tarefaService) {
         this.tarefaService = tarefaService;
     }
 
+    @Override
     @GetMapping
     public List<TarefaResposta> listar(@RequestParam MultiValueMap<String, String> parametros) {
         return tarefaService.listar(new ConsultaTarefas(parametros)).stream().map(TarefaResposta::de).toList();
     }
 
+    @Override
     @GetMapping("/{id}")
     public TarefaResposta buscar(@PathVariable Long id) {
         return TarefaResposta.de(tarefaService.buscar(id));
     }
 
+    @Override
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<TarefaResposta> criar(@RequestBody Map<String, Object> corpo) {
         TarefaResposta tarefa = TarefaResposta.de(tarefaService.criar(corpo));
@@ -57,16 +60,19 @@ public class TarefaController {
         return ResponseEntity.created(endereco).body(tarefa);
     }
 
+    @Override
     @PutMapping(path = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public TarefaResposta substituir(@PathVariable Long id, @RequestBody Map<String, Object> corpo) {
         return TarefaResposta.de(tarefaService.substituir(id, corpo));
     }
 
+    @Override
     @PatchMapping(path = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public TarefaResposta alterar(@PathVariable Long id, @RequestBody Map<String, Object> corpo) {
         return TarefaResposta.de(tarefaService.alterar(id, corpo));
     }
 
+    @Override
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void excluir(@PathVariable Long id) {
