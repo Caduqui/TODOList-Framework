@@ -4,13 +4,20 @@ Guia para agentes de código que trabalham neste repositório. Leia antes de alt
 
 ## Visão geral
 
-API REST de um gerenciador de tarefas, em Grails, com persistência em PostgreSQL pelo GORM. O repositório tem só o back-end; o CLI em Java e o front-end em JavaScript que o antecederam estão no repositório `TODOList` e no histórico do git.
+API REST de um gerenciador de tarefas, em duas versões independentes com o mesmo contrato:
+
+- **Grails**, na raiz, com persistência em PostgreSQL pelo GORM.
+- **Spring**, em `spring/`, com JPA/Hibernate e Swagger. Veja a seção "Versão Spring".
+
+As seções "Stack e estrutura", "Como executar e testar" e "Convenções" descrevem a versão Grails, salvo quando citam o Spring. O repositório tem só o back-end; o CLI em Java e o front-end em JavaScript que o antecederam estão no repositório `TODOList` e no histórico do git.
 
 Funcionalidades: CRUD de tarefas, alteração parcial (usada para concluir), filtros por categoria, prioridade e status, ordenação e listagem de categorias. Alarmes, Telegram, e-mail e usuários não existem aqui.
 
-O contrato completo está em `docs/feature/backendGrails/spec.md`, e os exemplos de uso, no `README.md`. As outras pastas de `docs/feature/` e o `RELATORIO.md` descrevem a versão anterior: não valem como regra para este código.
+O contrato completo está em `docs/feature/backendGrails/spec.md` e `docs/feature/backendSpring/spec.md`, e os exemplos de uso, no `README.md` de cada versão. As outras pastas de `docs/feature/` e o `RELATORIO.md` descrevem a versão anterior: não valem como regra para este código.
 
 ### Regras de domínio
+
+Valem para as duas versões. Uma mudança de regra ou de contrato precisa ser feita nas duas, ou a diferença precisa estar na spec. Os arquivos citados são os do Grails.
 
 - Prioridade: inteiro de 1 a 5. A faixa está em `Tarefa` (`PRIORIDADE_MINIMA`, `PRIORIDADE_MAXIMA`), no filtro de `ConsultaTarefas` e nos textos de `messages.properties`; mude os três juntos.
 - Status: `BACKLOG`, `TODO`, `DOING`, `DONE` (enum `StatusTarefa`, citado também nos textos de `messages.properties`). Começa em `BACKLOG`; é opcional no `POST` e obrigatório no `PUT`.
@@ -61,8 +68,29 @@ O Gradle usa o JDK do `JAVA_HOME`, não o `java` do `PATH`.
 - A ordenação por nome segue a collation do banco: PostgreSQL e H2 podem ordenar maiúsculas e acentos de forma diferente.
 - `GET /tarefas` não tem paginação.
 - A API não tem autenticação.
+- Um texto com o caractere nulo (`\u0000`) recebe 500, porque o PostgreSQL não o aceita (verificado nas duas versões).
 
 Esses pontos são registro de contexto, não tarefas. Não os corrija fora do escopo pedido.
+
+## Versão Spring
+
+Java 17, Spring Boot 4.2.1, springdoc 3.3.1, Gradle 9.9.4 e testes em Spock 2.5. Tem build, wrapper e `docker-compose.yml` próprios: rode tudo de dentro de `spring/`.
+
+```bash
+cd spring
+docker compose up -d --wait              # banco, na porta 5434
+./gradlew bootRun                        # API na 8081, Swagger em /swagger-ui.html
+./gradlew build                          # compila e roda todos os testes, com H2; não usa o Docker
+./gradlew test --tests '*EscritaApiSpec' # uma spec
+```
+
+- **Pacotes** em `org.example`: `controller`, `service`, `repository`, `model`, `dto`, `exception` e `config`. O controller não acessa repository; a resposta é um DTO, nunca a entidade.
+- **Corpo da requisição:** chega como `Map` e passa por `ConversorTarefa`. Não troque por um DTO tipado: o Jackson converteria tipos em silêncio, e o `PATCH` não distinguiria campo ausente de `null`. `TarefaCriacao`, `TarefaSubstituicao` e `TarefaAlteracao` só descrevem o corpo no Swagger.
+- **Endpoint novo ou alterado:** a documentação fica em `TarefaApi`, e `DocumentacaoApiSpec` confere rotas e códigos.
+- **Erros:** o service lança uma exceção de `exception`, e `TratadorErros` escolhe o código HTTP. Os textos ficam em `messages.properties`, na chave `tarefa.<campo>.<codigo>`.
+- **Faixa de prioridade:** em `Tarefa`, no filtro de `ConsultaTarefas`, em `TarefaApi`, nos DTOs do Swagger e em `messages.properties`.
+- **Testes:** os que usam banco e aplicação estendem `IntegracaoSpec`, que para o relógio em `AGORA` e limpa o banco; os que chamam a API estendem `ApiSpec`.
+- **Diferenças em relação ao Grails:** 415 para corpo que não é `application/json` e 405 para verbo não aceito na rota.
 
 ## Convenções
 
@@ -103,6 +131,6 @@ Não faça nada disto sem pedir antes:
 Sempre:
 
 - Mantenha a mudança mínima e restrita à feature.
-- Rode `./gradlew build` depois de alterar código e informe o resultado.
+- Rode `./gradlew build` depois de alterar código, na raiz para o Grails ou em `spring/` para o Spring, e informe o resultado.
 - Se encontrar um problema fora do escopo, relate em vez de corrigir.
 - Em caso de dúvida sobre o escopo, pergunte.
