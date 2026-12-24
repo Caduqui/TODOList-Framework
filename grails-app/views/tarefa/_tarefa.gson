@@ -1,0 +1,16 @@
+import org.example.ConversorTarefa
+import org.example.Tarefa
+
+model {
+    Tarefa tarefa
+}
+
+json {
+    id tarefa.id
+    name tarefa.name
+    description tarefa.description
+    date ConversorTarefa.FORMATO_DATA.format(tarefa.date)
+    priority tarefa.priority
+    category tarefa.category.nome
+    status tarefa.status.name()
+}

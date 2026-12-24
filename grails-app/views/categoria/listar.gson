@@ -1,0 +1,10 @@
+import org.example.Categoria
+
+model {
+    Iterable<Categoria> categorias
+}
+
+json(categorias) { Categoria categoria ->
+    id categoria.id
+    nome categoria.nome
+}
