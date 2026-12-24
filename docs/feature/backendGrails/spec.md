@@ -2,7 +2,7 @@
 
 Branch: `feature/backendGrails` · Escopo: o repositório inteiro, que passa a conter só o back-end em Grails.
 
-Situação: **aprovada**, em implementação. Plano em `docs/feature/backendGrails/plano.md`.
+Situação: **implementada**. Plano em `docs/feature/backendGrails/plano.md`.
 
 ## 1. Contexto e objetivo
 

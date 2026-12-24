@@ -24,3 +24,11 @@ Implementa `docs/feature/backendGrails/spec.md` na branch `feature/backendGrails
 ## Pontos de atenção
 - As portas 5432 e 8080 já estão em uso nesta máquina. O banco do compose sai na 5433, e a porta da API é configurável. Não paro nenhum programa seu.
 - Seu ok neste plano autoriza as remoções da T2 e T8 e as dependências do Grails, do H2 e do driver do PostgreSQL, que o `AGENTS.md` manda pedir antes.
+
+## Situação
+T1 a T8 concluídas. CA-01 a CA-09 têm teste automatizado; CA-10 (reinício) e CA-11 (clone limpo) foram verificados manualmente com o PostgreSQL.
+
+## Registro de desvios
+- T2: `.gitignore` e `settings.gradle` ficaram como estavam, porque já serviam. Página inicial, traduções e wrapper próprio do Grails não foram trazidos.
+- T4: a conversão do corpo e a leitura da consulta ficaram em classes próprias (`ConversorTarefa`, `ConsultaTarefas`), fora do binding do Grails, que aplicaria `trim`.
+- T8: os ids passaram a ser gerados por tabela; antes, tarefas e categorias dividiam a mesma sequência.
