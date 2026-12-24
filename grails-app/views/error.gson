@@ -1,0 +1,6 @@
+response.status 500
+
+json {
+    mensagem "Erro interno do servidor"
+    erros([])
+}
