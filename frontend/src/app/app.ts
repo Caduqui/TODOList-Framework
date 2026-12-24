@@ -1,6 +1,7 @@
 import { afterNextRender, Component, DOCUMENT, inject, Injector } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { BarraLateral } from './components/barra-lateral/barra-lateral';
+import { Mensagem } from './components/mensagem/mensagem';
 import { focarTitulo } from './utils/foco';
 
 /**
@@ -8,7 +9,7 @@ import { focarTitulo } from './utils/foco';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, BarraLateral],
+  imports: [RouterOutlet, BarraLateral, Mensagem],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

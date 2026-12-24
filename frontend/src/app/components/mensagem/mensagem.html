@@ -1,0 +1,8 @@
+<div role="status">
+  @if (mensagens.atual(); as mensagem) {
+    <div class="caixa" [class.erro]="mensagem.tipo === 'erro'">
+      <p>{{ mensagem.texto }}</p>
+      <button type="button" class="botao" (click)="mensagens.limpar()">Fechar mensagem</button>
+    </div>
+  }
+</div>
