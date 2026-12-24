@@ -1,0 +1,120 @@
+<h1 tabindex="-1">{{ titulo() }}</h1>
+
+@if (carregando() || erroCarga()) {
+  <app-estado-carga
+    oQue="tarefa"
+    [carregando]="carregando()"
+    [erro]="erroCarga()"
+    (tentarDeNovo)="carregar()"
+  />
+} @else {
+  <form [formGroup]="form" (ngSubmit)="salvar()">
+    <div>
+      <label for="name">Nome</label>
+      <input
+        type="text"
+        autocomplete="off"
+        id="name"
+        formControlName="name"
+        [attr.aria-invalid]="!!erroDe('name')"
+        [attr.aria-describedby]="erroDe('name') ? 'erro-name' : null"
+      />
+      <ng-container
+        *ngTemplateOutlet="erroCampo; context: { id: 'erro-name', texto: erroDe('name') }"
+      />
+    </div>
+    <div>
+      <label for="description">Descrição</label>
+      <textarea
+        rows="3"
+        id="description"
+        formControlName="description"
+        [attr.aria-invalid]="!!erroDe('description')"
+        [attr.aria-describedby]="erroDe('description') ? 'erro-description' : null"
+      ></textarea>
+      <ng-container
+        *ngTemplateOutlet="
+          erroCampo;
+          context: { id: 'erro-description', texto: erroDe('description') }
+        "
+      />
+    </div>
+    <div>
+      <label for="date">Data de término</label>
+      <input
+        type="datetime-local"
+        max="9999-12-31T23:59"
+        id="date"
+        formControlName="date"
+        [attr.aria-invalid]="!!erroDe('date')"
+        [attr.aria-describedby]="erroDe('date') ? 'erro-date' : null"
+      />
+      <ng-container
+        *ngTemplateOutlet="erroCampo; context: { id: 'erro-date', texto: erroDe('date') }"
+      />
+    </div>
+    <div>
+      <label for="priority">Prioridade (1 a 5, 5 é a mais alta)</label>
+      <input
+        type="number"
+        min="1"
+        max="5"
+        id="priority"
+        formControlName="priority"
+        [attr.aria-invalid]="!!erroDe('priority')"
+        [attr.aria-describedby]="erroDe('priority') ? 'erro-priority' : null"
+      />
+      <ng-container
+        *ngTemplateOutlet="erroCampo; context: { id: 'erro-priority', texto: erroDe('priority') }"
+      />
+    </div>
+    <div>
+      <label for="category">Categoria</label>
+      <input
+        type="text"
+        list="categorias"
+        autocomplete="off"
+        id="category"
+        formControlName="category"
+        [attr.aria-invalid]="!!erroDe('category')"
+        [attr.aria-describedby]="erroDe('category') ? 'erro-category' : null"
+      />
+      <datalist id="categorias">
+        @for (categoria of categorias(); track categoria.id) {
+          <option [value]="categoria.nome"></option>
+        }
+      </datalist>
+      <ng-container
+        *ngTemplateOutlet="erroCampo; context: { id: 'erro-category', texto: erroDe('category') }"
+      />
+    </div>
+    <div>
+      <label for="status">Status</label>
+      <select
+        id="status"
+        formControlName="status"
+        [attr.aria-invalid]="!!erroDe('status')"
+        [attr.aria-describedby]="erroDe('status') ? 'erro-status' : null"
+      >
+        @for (item of status; track item) {
+          <option [value]="item">{{ item }}</option>
+        }
+      </select>
+      <ng-container
+        *ngTemplateOutlet="erroCampo; context: { id: 'erro-status', texto: erroDe('status') }"
+      />
+    </div>
+    <div class="acoes">
+      <button type="submit" class="botao principal" [disabled]="salvando()">
+        {{ salvando() ? 'Salvando…' : 'Salvar tarefa' }}
+      </button>
+      <a class="botao" routerLink="/tarefas">Cancelar</a>
+    </div>
+  </form>
+}
+
+<ng-template #erroCampo let-id="id" let-texto="texto">
+  @if (texto) {
+    <p class="erro" [id]="id">{{ texto }}</p>
+  }
+</ng-template>
